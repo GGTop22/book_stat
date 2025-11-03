@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика по книгам</title>
+    <link rel="stylesheet" href="styles.css">
+
+    {{ js_resources|safe }}
+    {{ css_resources|safe }}
+    {{ bokehScript1 | safe }}
+    {{ bokehScript2 | safe }}
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid #777;
+            padding: 8px;
+            text-align: center;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+<h1 style="text-align: center;">Статистика по книгам (всего: {{by_books | length }})</h1>
+
+
+<h2 style="text-align: center;">Диапазон годов издания</h2>
+<table>
+    <tr>
+        <th>Мин</th>
+        <th>Q1</th>
+        <th>Медиана</th>
+        <th>Q3</th>
+        <th>Макс</th>
+        <th>Среднее</th>
+    </tr>
+    <tr>
+        <td>{{year_stats.min}}</td>
+        <td>{{ year_stats.q1 }}</td>
+        <td>{{ year_stats.median }}</td>
+        <td>{{ year_stats.q3 }}</td>
+        <td>{{ year_stats.max }}</td>
+        <td>{{ year_stats.mean }}</td>
+    </tr>
+</table>
+
+<h2 style="text-align: center;">График: топ авторов по числу книг</h2>
+<div style="width: 80%; margin: auto;">
+    {{ bokehDiv1 | safe }}
+</div>
+
+<h2 style="text-align: center;">График: количество книг по годам</h2>
+<div style="width: 80%; margin: auto;">
+    {{ bokehDiv2 | safe }}
+</div>
+
+</body>
+</html>

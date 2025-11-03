@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторы</title>
+</head>
+<body>
+<h1>Список авторов</h1>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>id</th>
+        <th>ФИО</th>
+        <th>Год Рождения</th>
+        <th>Год Смерти</th>
+        <th>Ссылка на редактирование</th>
+    </tr>
+    {% for id, name, year_of_birth, year_of_death in authors %}
+
+    <tr>
+        <td>{{ id }}</td>
+        <td>{{ name }}</td>
+        <td>{{ year_of_birth }}</td>
+        <td>{{ year_of_death }}</td>
+        <td><a href="{{url_for('edit_author',author_id=id)}}">Изменить Автора </a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>
+    <a href="{{ url_for('add_a') }}">Добавить автора</a> |
+</p>
+</body>
+</html>

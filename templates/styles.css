@@ -1,0 +1,18 @@
+table {
+    border-collapse: collapse;
+    width: 50%
+    margin: 30px auto;
+}
+th, td {
+    border: 1px solid;
+    padding: 10px;
+    text-align: middle;
+}
+th{
+    background-color: grey;
+}
+caption{
+    font-size: 1.2em;
+    font-weight: bol;
+    margin-bottom: 10px;
+}

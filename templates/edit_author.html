@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование автора</title>
+</head>
+<body>
+
+<h1>Редактирование автора</h1>
+
+<form method="post">
+    <label>
+        ФИО:
+        <input type="text" name="name" value="{{ author[1] }}" required>
+    </label>
+    <br>
+
+    <label>
+        Год рождения:
+        <input type="number" name="year_of_birth"
+               value="{{ author[2] if author[2] != None }}">
+    </label>
+    <br>
+
+    <label>
+        Год смерти:
+        <input type="number" name="year_of_death"
+               value="{{ author[3] if author[3] != None }}">
+    </label>
+    <br><br>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<br>
+<a href="{{ url_for('authors') }}">Назад к списку авторов</a>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список книг</title>
+</head>
+<body>
+    <h1>Список книг</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>ISBN</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Год издания</th>
+        </tr>
+        {% for isbn, title, author, year in books %}
+        <tr>
+            <td>{{ isbn }}</td>
+            <td>{{ title }}</td>
+            <td>{{ author }}</td>
+            <td>{{ year }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>
+        <a href="{{ url_for('add') }}">Добавить книгу</a> |
+        <a href="{{ url_for('show_statistics') }}">Статистика</a>
+        <a href="{{ url_for('show_statistics') }}">Статистика</a>
+        <a href="{{ url_for('authors') }}">Список Авторов</a> |
+    </p>
+</body>
+</html>
+

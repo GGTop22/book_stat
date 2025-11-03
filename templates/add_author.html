@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление автора</title>
+</head>
+<body>
+    <h1>Добавьте автора в базу</h1>
+
+    <form method="post" action="{{ url_for('add_a') }}">
+        <p>
+            <label for="name">ФИО:</label><br>
+            <input type="text" id="name" name="name" required>
+        </p>
+
+        <p>
+            <label for="year_of_birth">Год рождения:</label><br>
+            <input type="number" id="year_of_birth" name="year_of_birth" >
+        </p>
+
+        <p>
+            <label for="year_of_death">Год смерти:</label><br>
+            <input type="number" id="year_of_death" name="year_of_death">
+        </p>
+
+        <p>
+            <button type="submit">Добавить Автора</button>
+        </p>
+    </form>
+
+    <!-- Показ результата после добавления -->
+    {% if author %}
+    <h2>Результат добавления</h2>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Параметр</th>
+            <th>Значение</th>
+        </tr>
+        <tr>
+            <td>ФИО</td>
+            <td>{{ author.name }}</td>
+        </tr>
+        <tr>
+            <td>Год рождения</td>
+            <td>{{ author.year_of_birth }}</td>
+        </tr>
+        <tr>
+            <td>Год смерти</td>
+            <td>{{ author.year_of_death }}</td>
+        </tr>
+    </table>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('authors') }}">Вернуться к списку авторов</a> |
+    </p>
+</body>
+</html>
