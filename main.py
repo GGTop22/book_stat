@@ -13,7 +13,7 @@ app = Flask(__name__)
 
 @app.route("/", methods=["GET"])
 def index():
-    return redirect(url_for("list_books"))  # ????
+    return redirect(url_for("list_books"))
 
 
 @app.route("/add", methods=["GET", "POST"])
@@ -21,17 +21,26 @@ def add():
     if request.method == "POST":
         isbn = request.form["isbn"]
         title = request.form["title"]
-        author = request.form["author"]
+        author = [a.strip() for a in request.form["author"].split(",")]
+        if "" in author:
+            author.remove("")
         year = request.form["year"]
-        add_book(isbn, title, author, year)
-        return redirect(url_for("list_books"))  # ????
-    return render_template("add_book.html")  # Доделать
+        genre = [a.strip() for a in request.form["genre"].split(",")]
+        if "" in genre:
+            genre.remove("")
+        try:
+            add_book(isbn, title, author, year, genre)
+            return redirect(url_for("list_books"))
+        except Exception as e:
+            print(str(e))
+            return render_template("add_book.html", error=str(e))
+    return render_template("add_book.html")
 
 
 @app.route("/list", methods=["GET"])
 def list_books():
     books = get_all_books()
-    return render_template("list_books.html", books=books)  # Доделать
+    return render_template("list_books.html", books=books)
 
 
 @app.route("/statistics", methods=["GET"])
@@ -89,7 +98,7 @@ def add_a():
 
 @app.route("/list_author", methods=["GET"])
 def authors():
-    authors = get_all_authors()   #получить наверное по id
+    authors = get_all_authors()  # получить наверное по id
     return render_template("authors.html", authors=authors)
 
 
@@ -106,6 +115,9 @@ def edit_author(author_id):
         return redirect(url_for("authors"))
 
     return render_template("edit_author.html", author=author)
+
+
+
 
 if __name__ == "__main__":
     init_db()

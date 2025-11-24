@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование книги</title>
+</head>
+<body>
+
+<h1>Редактирование книги</h1>
+
+<form method="post">
+
+    <label>
+        Название книги:
+        <input type="text" name="title" value="{{ book[1] }}" required>
+    </label>
+    <br>
+
+    <label>
+        Жанр:
+        <input type="text" name="genre" value="{{ book[2] if book[2] != None }}">
+    </label>
+    <br><br>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<br>
+<a href="{{ url_for('books') }}">Назад к списку книг</a>
+
+</body>
+</html>
+

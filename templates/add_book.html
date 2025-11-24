@@ -21,12 +21,17 @@
 
         <p>
             <label for="author">Автор:</label><br>
-            <input type="text" id="author" name="author" required>
+            <input type="text" id="author" name="author" >
         </p>
 
         <p>
             <label for="year">Год издания:</label><br>
             <input type="number" id="year" name="year">
+        </p>
+
+        <p>
+            <label for="genre">Жанр:</label><br>
+            <input type="text" id="genre" name="genre" >
         </p>
 
         <p>
@@ -58,7 +63,14 @@
             <td>Год</td>
             <td>{{ book.year }}</td>
         </tr>
+        <tr>
+            <td>Жанр</td>
+            <td>{{ book.genre }}</td>
+        </tr>
     </table>
+    {% endif %}
+    {%if error%}
+    <b>{{error}}</b>
     {% endif %}
 
     <p>

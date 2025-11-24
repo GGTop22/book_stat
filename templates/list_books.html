@@ -12,13 +12,18 @@
             <th>Название</th>
             <th>Автор</th>
             <th>Год издания</th>
+            <th>Жанр</th>
         </tr>
-        {% for isbn, title, author, year in books %}
+        {% for isbn, title, author, year, genre in books %}
         <tr>
             <td>{{ isbn }}</td>
             <td>{{ title }}</td>
             <td>{{ author }}</td>
             <td>{{ year }}</td>
+            <td>{{ genre }}</td>
+
+
+
         </tr>
         {% endfor %}
     </table>
